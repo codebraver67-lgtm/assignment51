@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body>
+    <h1>USER'S INFO:</h1>
+    <form id="form">
+    <input  id="name" type="text"   placeholder="name">
+    <input  id="age"  type="number" placeholder="age">
+    <button id="save" type="submit">save</button>
+    </form>
+    <div id="infolist">
+
+    </div>
+    <script>
+    const name =document.getElementById("name");
+    const age  =document.getElementById("age");
+    const form =document.getElementById("form");
+    const infolist =document.getElementById("infolist");
+
+    const local = JSON.parse(localStorage.getItem("info")||"[]");
+    local.forEach(information => {
+        const main = document.createElement('div');
+
+        const namespan = document.createElement('span');
+        namespan.textContent = "name: "+ information.name;
+        const agespan = document.createElement('span');
+        agespan.textContent =",    age: "+ information.age;
+
+        main.appendChild(namespan);
+        main.appendChild(agespan);
+        infolist.appendChild(main);
+    });
+    form.addEventListener("submit",(e)=> {
+        e.preventDefault();
+        
+        if(name.value.trim()==="") alert("fill you name");
+        if(name.value.trim()==="") return;
+        if(age.value.trim()==="") alert("fill you age");
+        if(age.value.trim()==="") return;
+
+        const main = document.createElement("div");
+
+        const namespan = document.createElement('span');
+        namespan.textContent ="name: "+ name.value;
+        const agespan = document.createElement('span');
+        agespan.textContent =",    age: "+ age.value;
+        
+        main.appendChild( namespan);
+        main.appendChild( agespan);
+        infolist.appendChild(main);
+
+        local.push({name: name.value, age: age.value});
+        localStorage.setItem("info",JSON.stringify(local));
+
+        name.value="";
+        age.value="";
+    });
+
+    </script>
+</body>
+</html>
